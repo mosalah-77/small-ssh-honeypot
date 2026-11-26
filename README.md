@@ -130,5 +130,3 @@ I only run it on 127.0.0.1. To catch real attacks you would run it on a throwawa
 ## How I built it
 
 I wanted a small security project I could run and explain, and I built it with AI assistance. I chose paramiko over a plain socket version, because only a real SSH handshake gets far enough to see passwords, and I set the rule that it stays on 127.0.0.1 so nothing on my network is exposed. I then decided how far to take the decoy: a fake shell behind weak passwords, OpenSSH's 6-try limit, a JSON log, a stats script and a dashboard, and I set the dashboard's look. I tested it on my own Mac by logging in with `ssh` and using the fake shell.
-
-I have not chosen a licence yet.
