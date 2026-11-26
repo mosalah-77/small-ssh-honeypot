@@ -1,4 +1,6 @@
 .venv/
 __pycache__/
 host_key
-honeypot.log
+*.log
+*.jsonl
+.playwright-mcp/

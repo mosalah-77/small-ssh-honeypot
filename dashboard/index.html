@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH honeypot</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>SSH <span>honeypot</span></h1>
+      <p class="quiet">Trap on 127.0.0.1:2222. Every login attempt and command, refreshed every 2 seconds.</p>
+    </div>
+    <p id="status" class="quiet">Loading…</p>
+  </header>
+
+  <main>
+    <p id="empty" class="card" hidden>Nothing logged yet. Start the honeypot with <code>python honeypot.py</code>, then try <code>ssh -p 2222 root@127.0.0.1</code> in another terminal.</p>
+
+    <section class="tiles" aria-label="Totals">
+      <div class="tile"><span class="label">Login attempts</span><span id="attempts" class="number">—</span></div>
+      <div class="tile strong"><span class="label">Let in</span><span id="let-in" class="number">—</span></div>
+      <div class="tile"><span class="label">Commands typed</span><span id="commands" class="number">—</span></div>
+      <div class="tile"><span class="label">Addresses</span><span id="addresses" class="number">—</span></div>
+    </section>
+
+    <div class="columns">
+      <section class="lists" aria-label="Most common">
+        <div class="card"><h2>Usernames</h2><ol id="users" class="rank"></ol></div>
+        <div class="card"><h2>Passwords</h2><ol id="passwords" class="rank"></ol></div>
+        <div class="card"><h2>Tools</h2><ol id="tools" class="rank"></ol></div>
+        <div class="card"><h2>Commands</h2><ol id="command-list" class="rank"></ol></div>
+      </section>
+
+      <section class="card">
+        <h2>Live feed</h2>
+        <ol id="feed" class="feed"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
