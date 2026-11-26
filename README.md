@@ -4,7 +4,7 @@ A fake SSH server in Python. It answers like a real Ubuntu server and records ev
 
 ![The dashboard: totals, the most common usernames, passwords, tools and commands, and a live feed of logins and commands](docs/dashboard.png)
 
-This is a learning project. It listens on 127.0.0.1 only, so nothing outside your own computer can reach it. I built it with AI assistance, which I describe [below](#how-i-built-it).
+This is a learning project. It listens on 127.0.0.1 only, so nothing outside your own computer can reach it.
 
 ## What it does
 
@@ -129,6 +129,6 @@ I only run it on 127.0.0.1. To catch real attacks you would run it on a throwawa
 
 ## How I built it
 
-I wanted a small security project I could run and explain. I chose paramiko over a plain socket version, because only a real SSH handshake gets far enough to see passwords, and I set the rule that it stays on 127.0.0.1 so nothing on my network is exposed. I then decided how far to take the decoy: a fake shell behind weak passwords, OpenSSH's 6-try limit, a JSON log, a stats script and a dashboard, and I set the dashboard's look. Claude wrote the code, the test and the first draft of this README. I tested it on my own Mac by logging in with `ssh` and using the fake shell.
+I wanted a small security project I could run and explain, and I built it with AI assistance. I chose paramiko over a plain socket version, because only a real SSH handshake gets far enough to see passwords, and I set the rule that it stays on 127.0.0.1 so nothing on my network is exposed. I then decided how far to take the decoy: a fake shell behind weak passwords, OpenSSH's 6-try limit, a JSON log, a stats script and a dashboard, and I set the dashboard's look. I tested it on my own Mac by logging in with `ssh` and using the fake shell.
 
 I have not chosen a licence yet.
