@@ -39,6 +39,7 @@ code {
   font: inherit;
   color: var(--cyan);
   overflow-wrap: anywhere;
+  unicode-bidi: isolate; /* a right-to-left character can't flip the text around it */
 }
 
 h1, h2, .label, .tag {

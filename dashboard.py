@@ -13,6 +13,8 @@ FILES = {  # the only files served, so no other path on disk is reachable
     "/app.js": ("dashboard/app.js", "text/javascript; charset=utf-8"),
     "/icon.svg": ("assets/icon.svg", "image/svg+xml"),
 }
+# only our own script runs; no framing, no <base> tricks, no form posts
+CSP = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
 
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        self.send_header("Content-Security-Policy", "default-src 'self'")  # only our own script runs
+        self.send_header("Content-Security-Policy", CSP)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()

@@ -114,10 +114,12 @@ The test runs a copy of the honeypot on port 2299 in a temporary folder, so it d
 
 ## Putting it on the internet
 
-I only run it on 127.0.0.1. To catch real attacks you would run it on a throwaway cloud server with nothing else on it, change `HOST` to `"0.0.0.0"`, and forward port 22 to 2222. Don't do that on a home network or a computer you use, check your provider's rules first, and never try a captured password anywhere.
+I only run it on 127.0.0.1. To catch real attacks you would run it on a throwaway cloud server with nothing else on it, change `HOST` to `"0.0.0.0"`, and forward port 22 to 2222. Run it as an account with no other access, rotate the log, and reach the dashboard through `ssh -L 8080:127.0.0.1:8080` rather than opening port 8080. Don't do that on a home network or a computer you use, check your provider's rules first, and never try a captured password anywhere.
 
 ## Limits
 
+- A username or password that isn't valid UTF-8 makes paramiko drop the connection before the honeypot sees it, so that attempt isn't logged.
+- Any website you visit can send a request to port 2222, which shows up as a `connect` line with no login. It can't do more than that.
 - It only records password logins. A client that only offers SSH keys connects and leaves without a `login` line.
 - The fake shell knows a handful of commands. A person poking around would notice quickly: `cat` and the other file readers say every file is missing, `cd` goes nowhere, arrow keys do nothing, and `wget` or `curl` print nothing and download nothing. [Cowrie](https://github.com/cowrie/cowrie) fakes a full file system for that.
 - Commands chained with `;` or `&&` are logged as one line and usually answered with `command not found`.

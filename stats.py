@@ -9,7 +9,12 @@ LOG_FILE = Path(__file__).parent / "honeypot.jsonl"
 if not LOG_FILE.exists():
     sys.exit("No honeypot.jsonl yet. Run honeypot.py and attack it first.")
 
-events = [json.loads(line) for line in LOG_FILE.open()]
+events = []
+for line in LOG_FILE.open():
+    try:
+        events.append(json.loads(line))
+    except json.JSONDecodeError:
+        pass  # a line the honeypot is still writing
 logins = [e for e in events if e["event"] == "login"]
 
 

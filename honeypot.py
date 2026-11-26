@@ -179,6 +179,7 @@ def handle(conn, addr, key):
 
 def main():
     logging.getLogger("paramiko").setLevel(logging.CRITICAL + 1)  # its tracebacks are noise here
+    os.umask(0o077)  # the log and key are readable by your account only
 
     if not KEY_FILE.exists():
         paramiko.RSAKey.generate(2048).write_private_key_file(str(KEY_FILE))
