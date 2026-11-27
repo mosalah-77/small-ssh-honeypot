@@ -1,0 +1,24 @@
+name: CI
+
+# The owner pushes straight to main with no PRs, so main pushes run it too.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # starts its own honeypot on 127.0.0.1:2299 inside the runner
+      - run: python test_honeypot.py
